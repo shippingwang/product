@@ -30,6 +30,7 @@ class Product:
     slug: str
     name: str
     tagline: str
+    launch: str
     status: str
     date: str
     order: int
@@ -64,6 +65,7 @@ def load_products() -> list[Product]:
                 slug=slug,
                 name=meta.get("name") or slug,
                 tagline=meta.get("tagline") or "",
+                launch=meta.get("launch") or "",
                 status=meta.get("status") or "demo",
                 date=meta.get("date") or date.today().isoformat(),
                 order=int(meta.get("order") or 99),
@@ -111,6 +113,7 @@ def shell(title: str, body: str, active: str = "product") -> str:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{BASE}/css/product.css" />
+  <link rel="stylesheet" href="{BASE}/css/preview.css" />
 </head>
 <body>
   <header class="nav">
@@ -135,19 +138,28 @@ def shell(title: str, body: str, active: str = "product") -> str:
 """
 
 
-def render_demo(p: Product) -> str:
-    body = f"""
-  <main class="demo">
+def product_intro(p: Product) -> str:
+    if p.slug == "shishuo-xinyu":
+        preview = (ROOT / "preview.html").read_text(encoding="utf-8")
+        return preview.format(name=html.escape(p.name), launch=html.escape(p.launch)) + f"""
+    <header class="wrap demo__compare">
+      <h2>{html.escape(p.tagline)}</h2>"""
+    return f"""
     <header class="demo__head wrap">
       <img class="demo__icon" src="/assets/favicon.png" alt="" width="52" height="52" />
       <div class="demo__copy">
         <h1 class="demo__name">{html.escape(p.name)}</h1>
         <p class="demo__tag">{html.escape(p.tagline)}</p>
-        <p class="demo__price">带来接近 Pro 的回答。新语订阅仅为主流 Pro 套餐的 <strong>1/10</strong>。</p>
       </div>
-    </header>
+    </header>"""
 
-    <section class="demo__stage wrap" aria-label="demo">
+
+def render_demo(p: Product) -> str:
+    body = f"""
+  <main class="demo">
+    {product_intro(p)}
+    <p class="wrap demo__price">带来接近 Pro 的回答。新语订阅仅为主流 Pro 套餐的 <strong>1/10</strong>。</p>
+    <section class="demo__stage wrap" aria-label="Base 与 Pro 回答对比">
       <div class="pane">
         <div class="pane__bar">
           <span class="pane__label">Base</span>

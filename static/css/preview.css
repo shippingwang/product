@@ -1,0 +1,400 @@
+.preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  padding: 0 3% 2.6rem;
+  border-bottom: 1px solid var(--line);
+  --rust: #a74d2c;
+}
+
+.preview button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.preview button:focus-visible,
+.preview input:focus-visible {
+  outline: 2px solid var(--clay-deep);
+  outline-offset: 3px;
+}
+
+.product-name {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.product-name img,
+.phone__app img {
+  border-radius: 24%;
+}
+
+.product-name span {
+  font: 600 1.35rem var(--font-display);
+}
+
+.preview small {
+  font: 400 0.77rem/1.5 var(--font-sans);
+  color: var(--ink-soft);
+}
+
+.product-name small {
+  border-left: 1px solid var(--line);
+  padding-left: 0.65rem;
+}
+
+.preview h1 {
+  font: 500 clamp(2.6rem, 4.65vw, 3.65rem)/1.35 var(--font-display);
+  margin: 2rem 0 1.6rem;
+  letter-spacing: -0.04em;
+}
+
+.preview h1 span {
+  position: relative;
+  color: var(--clay-deep);
+}
+
+.preview h1 svg {
+  position: absolute;
+  bottom: -0.08em;
+  width: 100%;
+  left: 0;
+  stroke: var(--clay);
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.preview__lead {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 26em;
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+
+.player {
+  align-self: start;
+  margin: 3.5rem 0 5rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.55rem 1.2rem;
+  max-width: 28rem;
+}
+
+.player__steps {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.player__steps button {
+  flex: 1;
+  padding: 0.7rem 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.player__steps button::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: #dedbd2;
+  margin-bottom: 0.6rem;
+  border-radius: 3px;
+}
+
+.player__steps button[aria-current],
+.player__steps button:hover {
+  color: var(--rust);
+}
+
+.player__steps button[aria-current]::before {
+  background: var(--clay);
+}
+
+.player .player__toggle {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  width: 2.55rem;
+  height: 2.55rem;
+}
+
+.player__toggle:hover {
+  background: var(--paper-deep);
+}
+
+.player__toggle.playing path:first-child,
+.player__toggle:not(.playing) path:last-child {
+  display: none;
+}
+
+.player small {
+  grid-column: 1 / -1;
+}
+
+.preview__visual {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse closest-side, #f4dbc8 20%, transparent 100%);
+}
+
+.ripple {
+  position: absolute;
+  width: 100%;
+  stroke: var(--clay);
+  opacity: 0.32;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent);
+}
+
+.phone {
+  width: min(100%, 20.75rem);
+  height: 38.5rem;
+  display: flex;
+  flex-direction: column;
+  border: 6px solid #292824;
+  border-radius: 2.9rem;
+  padding: 0.55rem 1.15rem 0.7rem;
+  background: #fffefa;
+  box-shadow: inset 0 0 0 2px #111, 0 0 0 2px #aaa69c,
+              0 20px 38px -13px #50351d38, 0 4px 8px #422e261a;
+  font-size: 0.94rem;
+}
+
+.phone::after {
+  content: "";
+  width: 36%;
+  height: 4px;
+  background: var(--ink);
+  border-radius: 3px;
+  margin: 1rem auto 0;
+}
+
+.phone__status, .phone__app, .chat__setting, .screen > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.phone__status {
+  position: relative;
+  font: bold 0.8rem/1.75 var(--font-sans);
+  padding: 0 0.5rem;
+}
+
+.phone__status::before {
+  content: "";
+  position: absolute;
+  width: 28%;
+  height: 1.3rem;
+  background: var(--ink);
+  left: 36%;
+  border-radius: 2rem;
+}
+
+.phone__app {
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.8rem 0;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.screen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.15rem 0 0.5rem;
+}
+
+.screen h2 {
+  font: 600 1.22rem/1.5 var(--font-display);
+  margin: 0 0 0.85rem;
+}
+
+.screen p { margin: 0; }
+
+.story-card, .voice, .chat__setting {
+  border-radius: 1rem;
+  background: #f9efe5;
+  padding: 0.8rem 1rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.story-card {
+  line-height: 1.85;
+  font-family: var(--font-display);
+}
+
+.story-card svg {
+  display: block;
+  margin: 0 auto 0.55rem;
+}
+
+.screen > label { font-weight: 600; }
+
+#retelling {
+  width: 100%;
+  resize: none;
+  font: inherit;
+  line-height: 1.7;
+  padding: 0.65rem 0.8rem;
+  margin-top: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: white;
+  color: var(--ink);
+}
+
+#retelling:focus { outline: 1px solid var(--clay); }
+
+.phone .phone__next {
+  min-height: 2.8rem;
+  background: var(--ink);
+  color: white;
+  border-radius: 2rem;
+  font-weight: 500;
+}
+
+.phone__next::after { content: "  →"; }
+.phone__next:disabled { opacity: 0.4; cursor: default; }
+
+.voice small, .chat__setting span { color: var(--rust); }
+.voice p { margin-top: 0.22rem; }
+
+.modes label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  padding: 0.78rem;
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  margin-bottom: 0.55rem;
+}
+
+.modes label:has(:checked) {
+  background: #fff8f1;
+  border-color: var(--clay);
+}
+
+.modes input {
+  margin: 0;
+  accent-color: var(--clay-deep);
+  width: 1rem;
+  height: 1rem;
+}
+
+.modes small { display: block; margin-top: 0.1rem; }
+.recommended b::after {
+  content: "推荐";
+  color: var(--rust);
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.chat__setting {
+  font-size: 0.85rem;
+  padding-block: 0.55rem;
+}
+
+.chat__setting button {
+  width: 2.4rem;
+  height: 1.45rem;
+  background: #999;
+  border-radius: 2rem;
+  padding: 3px;
+}
+
+.chat__setting button::before {
+  content: "";
+  display: block;
+  background: white;
+  border-radius: 50%;
+  height: 100%;
+  aspect-ratio: 1;
+}
+
+.chat__setting button[aria-checked=true] { background: var(--clay-deep); }
+.chat__setting button[aria-checked=true]::before { margin-left: auto; }
+#chat-context { display: block; text-align: center; }
+#question {
+  background: var(--paper-deep);
+  border-radius: 1.2rem 1.2rem 0.25rem 1.2rem;
+  padding: 0.75rem 1rem;
+  width: fit-content;
+  max-width: 87%;
+  margin: 1.15rem 0 1.25rem auto;
+}
+#answer { white-space: pre-line; line-height: 1.9; margin-top: 0.5rem; }
+
+.demo__compare { margin-top: 2.5rem; }
+.demo__compare h2 { font: 500 1.8rem var(--font-display); margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .running .player__steps button[aria-current]::before {
+    background: linear-gradient(var(--clay), var(--clay)) no-repeat #dedbd2;
+    animation: playback var(--duration) linear;
+  }
+  @keyframes playback {
+    from { background-size: 0% 100%; }
+    to { background-size: 100% 100%; }
+  }
+  .running #retelling {
+    animation: enter-screen 450ms ease-out 1.4s backwards;
+  }
+  .screen { animation: enter-screen 320ms ease-out; }
+  @keyframes enter-screen {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+}
+
+@media (max-width: 60rem) {
+  .preview { padding-inline: 0; }
+  .player { column-gap: 0.6rem; }
+  .player__steps button { font-size: 0.78rem; }
+}
+
+@media (max-width: 48rem) {
+  .demo { padding-top: 1.5rem; }
+  .preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding-bottom: 1.7rem;
+  }
+  .preview__copy, .player { width: min(100%, 27rem); }
+  .product-name { gap: 0.5rem; }
+  .product-name span { font-size: 1.15rem; }
+  .product-name small { font-size: 0.7rem; }
+  .preview h1 { font-size: clamp(2rem, 9.6vw, 2.6rem); margin: 1.2rem 0 0.85rem; }
+  .preview__lead { font-size: 0.95rem; line-height: 1.8; }
+  .preview__visual { width: 100%; order: 1; }
+  .player { margin: 0; align-self: center; gap: 0.3rem 0.6rem; }
+  .player__steps { gap: 0.25rem; }
+  .player small { text-align: center; }
+  .player .player__toggle { width: 2.25rem; height: 2.25rem; }
+  #retelling { font-size: 1rem; }
+}
+
+@media (max-width: 23rem) {
+  .phone { padding-inline: 0.85rem; font-size: 0.875rem; }
+  .player__steps button { font-size: 0.7rem; }
+  .product-name span { white-space: nowrap; }
+  .product-name small { padding-left: 0.5rem; text-wrap: balance; }
+}
