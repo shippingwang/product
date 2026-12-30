@@ -38,7 +38,6 @@
 
   var input = document.getElementById("base-input");
   var output = document.getElementById("pro-output");
-  var outMsg = document.getElementById("out-msg");
   var outTier = document.getElementById("out-tier");
   var btn = document.getElementById("run-demo");
   var meta = document.getElementById("demo-meta");
@@ -105,7 +104,7 @@
       }
       output.textContent += chars[i];
       i += 1;
-      window.setTimeout(tick, 7 + Math.random() * 9);
+      window.setTimeout(tick, 8 + Math.random() * 10);
     }
     tick();
   }
@@ -117,30 +116,22 @@
     var after = countChars(pro);
     var saved = before > 0 ? Math.max(0, Math.round((1 - after / before) * 100)) : 0;
 
-    if (outMsg) {
-      outMsg.hidden = false;
-      outMsg.classList.remove("is-empty");
-    }
     if (outTier) outTier.textContent = currentTier.toUpperCase();
-
     btn.disabled = true;
-    if (meta) meta.textContent = currentTier.toUpperCase() + " · generating…";
+    if (meta) meta.textContent = "生成中…";
     typewrite(pro, function () {
       btn.disabled = false;
       if (meta) {
         meta.textContent =
-          "BASE " +
+          "Base " +
           before +
-          " → " +
+          " 字 → " +
           currentTier.toUpperCase() +
           " " +
           after +
-          " · −" +
+          " 字 · 约压缩 " +
           saved +
           "% · demo";
-      }
-      if (outMsg) {
-        outMsg.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     });
   });
