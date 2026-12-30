@@ -24,14 +24,6 @@ SAMPLE_BASE = """当然可以帮你分析一下这个问题。首先，我们需
 
 总的来说，我的建议是：保持开放的态度，收集更多信息，小步迭代，并在过程中根据反馈不断调整。如果你愿意提供更多细节，我可以给出更有针对性的建议。"""
 
-SAMPLE_PRO = """先定目标，再砍多余步骤。
-
-1. 写下你必须达成的结果，以及不能突破的约束。
-2. 现有方案只保留直接服务目标的部分，其余先拿掉。
-3. 用一次小范围试验验证，再决定要不要加回被砍掉的环节。
-
-若你补充预算、时限和失败代价，我可以按约束给出一版可执行路径。"""
-
 
 @dataclass
 class Product:
@@ -117,7 +109,7 @@ def shell(title: str, body: str, active: str = "product") -> str:
   <link rel="icon" href="/assets/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{BASE}/css/product.css" />
 </head>
 <body>
@@ -146,32 +138,50 @@ def shell(title: str, body: str, active: str = "product") -> str:
 def render_demo(p: Product) -> str:
     body = f"""
   <main class="demo">
-    <header class="demo__head wrap">
+    <header class="demo__head wrap wrap--chat">
+      <p class="demo__kicker">MODEL DEMO</p>
       <h1 class="demo__name">{html.escape(p.name)}</h1>
       <p class="demo__tag">{html.escape(p.tagline)}</p>
-      <p class="demo__price">月费约为主流 Pro 套餐的 <strong>1/10</strong>。输入其他模型的 Base 回答，输出 Pro 级回答。</p>
+      <p class="demo__price">带来接近 Pro 的回答。新语订阅仅为主流 Pro 套餐的 <strong>1/10</strong>。</p>
     </header>
 
-    <section class="demo__stage wrap" aria-label="demo">
-      <div class="pane">
-        <div class="pane__bar">
-          <span class="pane__label">Base</span>
-          <span class="pane__hint">粘贴 OpenAI / Claude / 其他模型的原始回答</span>
-        </div>
-        <textarea id="base-input" class="pane__input" rows="14" spellcheck="false">{html.escape(SAMPLE_BASE)}</textarea>
+    <section class="chat wrap wrap--chat" aria-label="demo">
+      <div class="tiers" role="radiogroup" aria-label="model tier">
+        <button class="tier" type="button" role="radio" aria-checked="false" data-tier="epi">
+          <span class="tier__code">Epi</span>
+          <span class="tier__desc">轻量压缩</span>
+        </button>
+        <button class="tier is-on" type="button" role="radio" aria-checked="true" data-tier="ne">
+          <span class="tier__code">NE</span>
+          <span class="tier__desc">均衡 Pro</span>
+        </button>
+        <button class="tier" type="button" role="radio" aria-checked="false" data-tier="da">
+          <span class="tier__code">DA</span>
+          <span class="tier__desc">强力精炼</span>
+        </button>
       </div>
 
-      <div class="demo__mid">
-        <button id="run-demo" class="btn btn--primary" type="button">生成 Pro 回答</button>
+      <div class="thread" id="thread">
+        <article class="msg msg--base">
+          <div class="msg__meta">
+            <span class="msg__role">BASE</span>
+            <span class="msg__from">OpenAI / Claude / others</span>
+          </div>
+          <textarea id="base-input" class="msg__input" rows="10" spellcheck="false" placeholder="粘贴其他模型的 Base 回答…">{html.escape(SAMPLE_BASE)}</textarea>
+        </article>
+
+        <div class="msg msg--out is-empty" id="out-msg" hidden>
+          <div class="msg__meta">
+            <span class="msg__role">XINYU</span>
+            <span class="msg__from" id="out-tier">NE</span>
+          </div>
+          <pre id="pro-output" class="msg__output" aria-live="polite"></pre>
+        </div>
+      </div>
+
+      <div class="composer">
+        <button id="run-demo" class="btn btn--primary" type="button">生成回答</button>
         <p id="demo-meta" class="demo__meta" aria-live="polite"></p>
-      </div>
-
-      <div class="pane">
-        <div class="pane__bar">
-          <span class="pane__label">Pro</span>
-          <span class="pane__hint">世说 · 新语</span>
-        </div>
-        <pre id="pro-output" class="pane__output" aria-live="polite"></pre>
       </div>
     </section>
   </main>
