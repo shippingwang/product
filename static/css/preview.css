@@ -80,7 +80,7 @@
 
 .player {
   align-self: start;
-  margin: 3.5rem 0 5rem;
+  margin: 2.2rem 0 4rem;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -137,6 +137,13 @@
   display: none;
 }
 
+.player__hint {
+  grid-column: 1 / -1;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  margin: 0;
+}
+
 .player small {
   grid-column: 1 / -1;
 }
@@ -161,8 +168,8 @@
 }
 
 .phone {
-  width: min(100%, 20.75rem);
-  height: 38.5rem;
+  width: min(100%, 22rem);
+  height: 41rem;
   display: flex;
   flex-direction: column;
   border: 6px solid #292824;
@@ -183,7 +190,7 @@
   margin: 1rem auto 0;
 }
 
-.phone__status, .phone__app, .chat__setting, .screen > label {
+.phone__status, .phone__app, .screen > label {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -227,7 +234,7 @@
 
 .screen p { margin: 0; }
 
-.story-card, .voice, .chat__setting {
+.story-card, .voice {
   border-radius: 1rem;
   background: #f9efe5;
   padding: 0.8rem 1rem 1rem;
@@ -272,23 +279,56 @@
 .phone__next::after { content: "  →"; }
 .phone__next:disabled { opacity: 0.4; cursor: default; }
 
-.voice small, .chat__setting span { color: var(--rust); }
+.voice small { color: var(--rust); }
 .voice p { margin-top: 0.22rem; }
+
+.phone select {
+  font: 500 0.8rem var(--font-sans);
+  color: var(--ink);
+  background-color: transparent;
+  border: none;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.phone__app #model {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  padding: 0.35rem;
+  border-radius: 0.65rem;
+  background-color: var(--paper);
+}
+
+#mode-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.modes > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  margin-bottom: 0.45rem;
+}
+
+.modes > div:has(:checked) {
+  background: #fff8f1;
+  border-color: #e5ba9f;
+}
 
 .modes label {
   display: flex;
+  flex: 1;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.4rem;
+  padding-block: 0.75rem;
+  font-size: 0.88rem;
   cursor: pointer;
-  padding: 0.78rem;
-  border: 1px solid var(--line);
-  border-radius: 0.95rem;
-  margin-bottom: 0.55rem;
-}
-
-.modes label:has(:checked) {
-  background: #fff8f1;
-  border-color: var(--clay);
 }
 
 .modes input {
@@ -298,50 +338,85 @@
   height: 1rem;
 }
 
-.modes small { display: block; margin-top: 0.1rem; }
-.recommended b::after {
-  content: "推荐";
-  color: var(--rust);
-  margin-left: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 400;
-}
-
-.chat__setting {
-  font-size: 0.85rem;
+.modes select {
+  color: var(--ink-soft);
+  font-size: 0.77rem;
   padding-block: 0.55rem;
 }
 
-.chat__setting button {
-  width: 2.4rem;
-  height: 1.45rem;
-  background: #999;
-  border-radius: 2rem;
-  padding: 3px;
+.recommended b::after {
+  content: "推荐";
+  color: var(--rust);
+  margin-left: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 400;
 }
 
-.chat__setting button::before {
-  content: "";
-  display: block;
-  background: white;
-  border-radius: 50%;
-  height: 100%;
-  aspect-ratio: 1;
+#chat { padding-top: 0.65rem; }
+#chat-context:not([hidden]) { display: block; text-align: center; margin-bottom: 0.45rem; }
+
+#edit-modes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.7rem;
+  color: var(--rust);
+  background: #f9efe5;
+  font-size: 0.79rem;
+  text-align: left;
 }
 
-.chat__setting button[aria-checked=true] { background: var(--clay-deep); }
-.chat__setting button[aria-checked=true]::before { margin-left: auto; }
-#chat-context { display: block; text-align: center; }
+#edit-modes::after { content: "›"; font-size: 1.1rem; line-height: 1; }
+
 #question {
   background: var(--paper-deep);
-  border-radius: 1.2rem 1.2rem 0.25rem 1.2rem;
-  padding: 0.75rem 1rem;
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  padding: 0.55rem 0.85rem;
   width: fit-content;
-  max-width: 87%;
-  margin: 1.15rem 0 1.25rem auto;
+  max-width: 90%;
+  margin: 0.85rem 0 1rem auto;
+  line-height: 1.55;
 }
-#answer { white-space: pre-line; line-height: 1.9; margin-top: 0.5rem; }
 
+#bird:not([hidden]) {
+  display: block;
+  border-radius: 0.55rem;
+  margin-bottom: 0.35rem;
+}
+
+.answers {
+  display: flex;
+  width: 100%;
+  border-bottom: 1px solid var(--line-soft);
+  margin-bottom: 0.65rem;
+}
+
+.answers button {
+  width: 50%;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  padding: 0.42rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.answers [aria-pressed=true] {
+  color: var(--ink);
+  border-color: var(--clay);
+  font-weight: 600;
+}
+
+#answer {
+  white-space: pre-line;
+  font-size: 0.91rem;
+  line-height: 1.6;
+}
+#law {
+  font-size: 0.76rem;
+  color: var(--rust);
+  text-underline-offset: 0.15rem;
+}
 .demo__compare { margin-top: 2.5rem; }
 .demo__compare h2 { font: 500 1.8rem var(--font-display); margin: 0; }
 
@@ -387,14 +462,18 @@
   .preview__visual { width: 100%; order: 1; }
   .player { margin: 0; align-self: center; gap: 0.3rem 0.6rem; }
   .player__steps { gap: 0.25rem; }
-  .player small { text-align: center; }
+  .player__hint { font-size: 0.84rem; }
+  .player small { font-size: 0.72rem; }
   .player .player__toggle { width: 2.25rem; height: 2.25rem; }
   #retelling { font-size: 1rem; }
 }
 
 @media (max-width: 23rem) {
   .phone { padding-inline: 0.85rem; font-size: 0.875rem; }
-  .player__steps button { font-size: 0.7rem; }
+  .player__steps button { font-size: 0.68rem; }
+  .modes label { font-size: 0.8rem; }
+  .modes > div { padding-inline: 0.4rem; }
+  #answer { font-size: 0.875rem; }
   .product-name span { white-space: nowrap; }
   .product-name small { padding-left: 0.5rem; text-wrap: balance; }
 }

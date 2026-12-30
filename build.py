@@ -158,8 +158,8 @@ def render_demo(p: Product) -> str:
     body = f"""
   <main class="demo">
     {product_intro(p)}
-    <p class="wrap demo__price">带来接近 Pro 的回答。新语订阅仅为主流 Pro 套餐的 <strong>1/10</strong>。</p>
-    <section class="demo__stage wrap" aria-label="Base 与 Pro 回答对比">
+    <p class="wrap demo__price">新语结合你的问题和 Base 模型的原回答，按你的偏好重述，力求达到接近 Pro 的回答质量。新语订阅仅为主流 Pro 套餐的 <strong>1/10</strong>。</p>
+    <section class="demo__stage wrap" aria-label="Base 原回答与新语重述对比">
       <div class="pane">
         <div class="pane__bar">
           <span class="pane__label">Base</span>
@@ -170,7 +170,7 @@ def render_demo(p: Product) -> str:
 
       <div class="pane">
         <div class="pane__bar">
-          <span class="pane__label">Pro</span>
+          <span class="pane__label">新语重述 · Pro</span>
           <span class="pane__hint" id="out-tier">NE</span>
         </div>
         <pre id="pro-output" class="pane__output" aria-live="polite"></pre>
@@ -184,7 +184,7 @@ def render_demo(p: Product) -> str:
         </div>
         <button id="run-demo" class="btn btn--primary" type="button">
           <img class="btn__mark" src="/assets/favicon.png" alt="" width="16" height="16" />
-          生成 Pro 回答
+          用新语重述
         </button>
         <p id="demo-meta" class="demo__meta" aria-live="polite"></p>
       </div>

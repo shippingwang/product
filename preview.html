@@ -5,8 +5,8 @@
       <span>{name}</span>
       <small>功能预览 · {launch}</small>
     </header>
-    <h1 id="preview-title">你的 AI 偏好，<br />应该属于你<span>自己<svg viewBox="0 0 120 12" aria-hidden="true"><path d="M3 10 Q54 -2 117 6" /></svg></span>。</h1>
-    <p class="preview__lead">用自己的话讲个故事，让新语了解你的表达习惯。选好你喜欢的回答方式，以后换模型、开新对话，或是模型升级，都不用再交代一遍。</p>
+    <h1 id="preview-title">你的偏好，<br />应该属于你<span>自己<svg viewBox="0 0 120 12" aria-hidden="true"><path d="M3 10 Q54 -2 117 6" /></svg></span>。</h1>
+    <p class="preview__lead">用你的话复述，让新语了解你的表达习惯。选择你喜欢的回答方式，无论是“先说结论”还是“拒绝 AI 味道”，在任意大模型对话中应用新语获得稳定个性化回复。</p>
   </div>
 
   <div class="preview__visual">
@@ -25,7 +25,13 @@
           <rect x="38" y="3.5" width="15" height="5" rx="1"/><path d="M57 5v2" stroke="currentColor" stroke-width="1.6"/>
         </svg>
       </div>
-      <div class="phone__app"><img src="/assets/favicon.png" width="21" height="21" alt="" /><b>新语</b></div>
+      <div class="phone__app"><img src="/assets/favicon.png" width="21" height="21" alt="" /><b>新语</b>
+        <select id="model" aria-label="在新语中选择模型" hidden>
+          <option value="2">ChatGPT Base</option>
+          <option value="3">Claude Base</option>
+          <option value="4">Kimi Base</option>
+        </select>
+      </div>
       <div class="screen" id="story">
         <h2>用你的话，讲一遍</h2>
         <div class="story-card">
@@ -47,22 +53,46 @@
           <small>你的叙事风格</small>
           <p id="voice-description"></p>
         </div>
-        <h2 id="mode-title">喜欢 AI 怎么回答你？</h2>
-        <div class="modes" role="radiogroup" aria-labelledby="mode-title">
-          <label><input type="radio" name="mode" value="0" checked /><span><b>先说结论</b><small>直接给建议，再说一句理由。</small></span></label>
-          <label><input type="radio" name="mode" value="1" /><span><b>像朋友聊天</b><small>用日常口吻，聊得轻松一点。</small></span></label>
-          <label><input type="radio" name="mode" value="2" /><span><b>一步步讲</b><small>按顺序拆开，每一步说清楚。</small></span></label>
+        <h2 id="mode-title">喜欢 AI 怎么回答你？ <small>可多选</small></h2>
+        <div class="modes" role="group" aria-labelledby="mode-title">
+          <div>
+            <label><input type="checkbox" name="mode" value="first" checked /><b>先说结论</b></label>
+            <small>所有对话</small>
+          </div>
+          <div>
+            <label><input type="checkbox" name="mode" value="natural" checked /><b>减少 AI 味道</b></label>
+            <small>所有对话</small>
+          </div>
+          <div>
+            <label><input type="checkbox" name="mode" value="detail" checked /><b>详尽回答</b></label>
+            <select aria-label="详尽回答的适用范围">
+              <option value="image">看图时</option>
+              <option value="all">所有对话</option>
+            </select>
+          </div>
+          <div>
+            <label><input type="checkbox" name="mode" value="formal" checked /><b>正式一点</b></label>
+            <select aria-label="正式一点的适用范围">
+              <option value="law">法律问题</option>
+              <option value="all">所有对话</option>
+            </select>
+          </div>
         </div>
+        <small>换模型或模型升级后，仍沿用这些偏好。</small>
       </div>
       <div class="screen" id="chat" hidden>
-        <div class="chat__setting">
-          <span>新语 · <b id="active-mode"></b></span>
-          <button type="button" role="switch" aria-checked="true" aria-label="启用新语偏好"></button>
+        <small id="chat-context" hidden>模型已升级 · 新对话 · 偏好已沿用</small>
+        <button type="button" id="edit-modes" aria-label="调整回答偏好"></button>
+        <div id="question">
+          <img id="bird" src="/product/img/hoopoe.webp" alt="草地上一只长喙、冠羽带黑尖的鸟，AI 生成的示例图" width="168" height="112" hidden />
+          <span></span>
         </div>
-        <small id="chat-context"></small>
-        <p id="question"></p>
-        <b id="speaker"></b>
+        <div class="answers" role="group" aria-label="对比同一问题的两种回答">
+          <button type="button" id="original" aria-pressed="false">Base 原回答</button>
+          <button type="button" id="revised" aria-pressed="true">新语重述</button>
+        </div>
         <p id="answer"></p>
+        <a id="law" href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html" target="_blank" rel="noopener" hidden>查看《公司法》原文 ↗</a>
       </div>
       <button type="button" class="phone__next">查看推荐</button>
     </div>
@@ -73,6 +103,7 @@
       <button type="button">选偏好</button>
       <button type="button">ChatGPT</button>
       <button type="button">Claude</button>
+      <button type="button">Kimi</button>
       <button type="button">模型升级</button>
     </div>
     <button class="player__toggle" type="button" aria-label="播放演示">
@@ -80,7 +111,8 @@
         <path d="M4 2 14 8 4 14Z"/><path d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/>
       </svg>
     </button>
-    <small>模拟对话 · 复述仅在本页处理</small>
+    <p class="player__hint">在新语里选模型，按你的偏好重述模型的原回答。</p>
+    <small>模拟对话 · 配图由 AI 生成 · 复述仅在本页处理</small>
   </div>
 </section>
 <script src="/product/js/preview.js" defer></script>
