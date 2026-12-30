@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Build product pages for published models."""
+"""Build product demo pages."""
 
 from __future__ import annotations
 
 import html
-import re
 import shutil
 from dataclasses import dataclass
 from datetime import date
@@ -19,6 +18,20 @@ SITE_TITLE = "product"
 HOME_URL = "/"
 BASE = "/product"
 
+SAMPLE_BASE = """当然可以帮你分析一下这个问题。首先，我们需要从几个不同的维度来进行综合考虑。一般来说，这类问题往往涉及到背景信息、约束条件以及最终目标之间的权衡。
+
+具体来说，你可以先明确自己真正想达成的结果是什么，然后再去看现有方案里哪些部分是必要的，哪些部分其实可以简化。与此同时，也建议你关注一下潜在的风险和机会成本，因为很多时候表面上看起来最优的选择，在长期视角下未必仍然成立。
+
+总的来说，我的建议是：保持开放的态度，收集更多信息，小步迭代，并在过程中根据反馈不断调整。如果你愿意提供更多细节，我可以给出更有针对性的建议。"""
+
+SAMPLE_PRO = """先定目标，再砍多余步骤。
+
+1. 写下你必须达成的结果，以及不能突破的约束。
+2. 现有方案只保留直接服务目标的部分，其余先拿掉。
+3. 用一次小范围试验验证，再决定要不要加回被砍掉的环节。
+
+若你补充预算、时限和失败代价，我可以按约束给出一版可执行路径。"""
+
 
 @dataclass
 class Product:
@@ -28,7 +41,6 @@ class Product:
     status: str
     date: str
     order: int
-    body_html: str
 
 
 def parse_front_matter(text: str) -> tuple[dict, str]:
@@ -48,94 +60,21 @@ def parse_front_matter(text: str) -> tuple[dict, str]:
     return meta, body
 
 
-def md_inline(text: str) -> str:
-    text = html.escape(text)
-    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
-    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
-    text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
-    text = re.sub(
-        r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
-        lambda m: (
-            f'<a href="{html.escape(m.group(2), quote=True)}" '
-            f'rel="noopener noreferrer">{m.group(1)}</a>'
-        ),
-        text,
-    )
-    return text
-
-
-def md_to_html(text: str) -> str:
-    blocks: list[str] = []
-    para: list[str] = []
-    list_items: list[str] = []
-    ordered = False
-
-    def flush_para() -> None:
-        nonlocal para
-        if not para:
-            return
-        blocks.append("<p>" + "<br />".join(md_inline(x) for x in para) + "</p>")
-        para = []
-
-    def flush_list() -> None:
-        nonlocal list_items, ordered
-        if not list_items:
-            return
-        tag = "ol" if ordered else "ul"
-        items = "".join(f"<li>{md_inline(x)}</li>" for x in list_items)
-        blocks.append(f"<{tag}>{items}</{tag}>")
-        list_items = []
-        ordered = False
-
-    for raw in text.splitlines():
-        line = raw.rstrip()
-        if not line.strip():
-            flush_para()
-            flush_list()
-            continue
-        if line.startswith("## "):
-            flush_para()
-            flush_list()
-            blocks.append(f"<h2>{md_inline(line[3:].strip())}</h2>")
-            continue
-        m_num = re.match(r"^(\d+)\.\s+(.+)$", line)
-        if m_num:
-            flush_para()
-            if list_items and not ordered:
-                flush_list()
-            ordered = True
-            list_items.append(m_num.group(2))
-            continue
-        if line.startswith("- "):
-            flush_para()
-            if list_items and ordered:
-                flush_list()
-            ordered = False
-            list_items.append(line[2:].strip())
-            continue
-        flush_list()
-        para.append(line)
-    flush_para()
-    flush_list()
-    return "\n".join(blocks)
-
-
 def load_products() -> list[Product]:
     products: list[Product] = []
     if not PRODUCTS.is_dir():
         return products
     for path in sorted(PRODUCTS.glob("*.md")):
-        meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
+        meta, _body = parse_front_matter(path.read_text(encoding="utf-8"))
         slug = meta.get("slug") or path.stem
         products.append(
             Product(
                 slug=slug,
                 name=meta.get("name") or slug,
                 tagline=meta.get("tagline") or "",
-                status=meta.get("status") or "preview",
+                status=meta.get("status") or "demo",
                 date=meta.get("date") or date.today().isoformat(),
                 order=int(meta.get("order") or 99),
-                body_html=md_to_html(body),
             )
         )
     products.sort(key=lambda p: (p.order, p.date, p.slug))
@@ -178,7 +117,7 @@ def shell(title: str, body: str, active: str = "product") -> str:
   <link rel="icon" href="/assets/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{BASE}/css/product.css" />
 </head>
 <body>
@@ -204,62 +143,37 @@ def shell(title: str, body: str, active: str = "product") -> str:
 """
 
 
-def render_index(products: list[Product]) -> str:
-    if not products:
-        body = """<main class="page wrap">
-  <p class="empty">还没有产品。</p>
-</main>"""
-        return shell(SITE_TITLE, body)
-
-    featured = products[0]
-    rest = products[1:]
-
-    rest_html = ""
-    if rest:
-        items = "".join(
-            f"""<a class="catalog__item" href="{BASE}/{html.escape(p.slug)}/">
-  <span class="catalog__name">{html.escape(p.name)}</span>
-  <span class="catalog__tag">{html.escape(p.tagline)}</span>
-</a>"""
-            for p in rest
-        )
-        rest_html = f"""<section class="catalog wrap">
-  <h2 class="catalog__label">More</h2>
-  <div class="catalog__list">{items}</div>
-</section>"""
-
+def render_demo(p: Product) -> str:
     body = f"""
-  <main>
-    <section class="hero">
-      <div class="wrap hero__inner">
-        <p class="hero__kicker">Models</p>
-        <h1 class="hero__name">{html.escape(featured.name)}</h1>
-        <p class="hero__tag">{html.escape(featured.tagline)}</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="{BASE}/{html.escape(featured.slug)}/">了解产品</a>
-          <span class="hero__status">{html.escape(featured.status)}</span>
+  <main class="demo">
+    <header class="demo__head wrap">
+      <h1 class="demo__name">{html.escape(p.name)}</h1>
+      <p class="demo__tag">{html.escape(p.tagline)}</p>
+      <p class="demo__price">月费约为主流 Pro 套餐的 <strong>1/10</strong>。输入其他模型的 Base 回答，输出 Pro 级回答。</p>
+    </header>
+
+    <section class="demo__stage wrap" aria-label="demo">
+      <div class="pane">
+        <div class="pane__bar">
+          <span class="pane__label">Base</span>
+          <span class="pane__hint">粘贴 OpenAI / Claude / 其他模型的原始回答</span>
         </div>
+        <textarea id="base-input" class="pane__input" rows="14" spellcheck="false">{html.escape(SAMPLE_BASE)}</textarea>
+      </div>
+
+      <div class="demo__mid">
+        <button id="run-demo" class="btn btn--primary" type="button">生成 Pro 回答</button>
+        <p id="demo-meta" class="demo__meta" aria-live="polite"></p>
+      </div>
+
+      <div class="pane">
+        <div class="pane__bar">
+          <span class="pane__label">Pro</span>
+          <span class="pane__hint">世说 · 新语</span>
+        </div>
+        <pre id="pro-output" class="pane__output" aria-live="polite"></pre>
       </div>
     </section>
-    <section class="intro wrap">
-      <div class="intro__copy">{featured.body_html}</div>
-    </section>
-    {rest_html}
-  </main>
-"""
-    return shell(SITE_TITLE, body)
-
-
-def render_product(p: Product) -> str:
-    body = f"""
-  <main class="page wrap">
-    <p class="crumb"><a href="{BASE}/">product</a> / {html.escape(p.name)}</p>
-    <header class="product-head">
-      <p class="product-head__status">{html.escape(p.status)}</p>
-      <h1 class="product-head__name">{html.escape(p.name)}</h1>
-      <p class="product-head__tag">{html.escape(p.tagline)}</p>
-    </header>
-    <article class="product-body">{p.body_html}</article>
   </main>
 """
     return shell(f"{p.name} · product", body)
@@ -278,9 +192,15 @@ def main() -> None:
         shutil.copytree(STATIC, DIST, dirs_exist_ok=True)
 
     products = load_products()
-    write(DIST / "index.html", render_index(products))
+    if not products:
+        write(DIST / "index.html", shell(SITE_TITLE, '<main class="page wrap"><p>暂无产品。</p></main>'))
+        print(f"built 0 products → {DIST}")
+        return
+
+    featured = products[0]
+    write(DIST / "index.html", render_demo(featured))
     for p in products:
-        write(DIST / p.slug / "index.html", render_product(p))
+        write(DIST / p.slug / "index.html", render_demo(p))
     print(f"built {len(products)} products → {DIST}")
 
 
