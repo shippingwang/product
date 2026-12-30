@@ -109,7 +109,7 @@ def shell(title: str, body: str, active: str = "product") -> str:
   <link rel="icon" href="/assets/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{BASE}/css/product.css" />
 </head>
 <body>
@@ -124,7 +124,7 @@ def shell(title: str, body: str, active: str = "product") -> str:
   </header>
   {body}
   <footer class="foot">
-    <div class="wrap foot__inner">
+    <div class="foot__inner">
       <span>shippingwang / product</span>
       <a href="{HOME_URL}">home</a>
     </div>
@@ -139,9 +139,12 @@ def render_demo(p: Product) -> str:
     body = f"""
   <main class="demo">
     <header class="demo__head wrap">
-      <h1 class="demo__name">{html.escape(p.name)}</h1>
-      <p class="demo__tag">{html.escape(p.tagline)}</p>
-      <p class="demo__price">带来接近 Pro 的回答。新语订阅仅为主流 Pro 套餐的 <strong>1/10</strong>。</p>
+      <img class="demo__icon" src="/assets/favicon.png" alt="" width="52" height="52" />
+      <div class="demo__copy">
+        <h1 class="demo__name">{html.escape(p.name)}</h1>
+        <p class="demo__tag">{html.escape(p.tagline)}</p>
+        <p class="demo__price">带来接近 Pro 的回答。新语订阅仅为主流 Pro 套餐的 <strong>1/10</strong>。</p>
+      </div>
     </header>
 
     <section class="demo__stage wrap" aria-label="demo">
@@ -150,7 +153,7 @@ def render_demo(p: Product) -> str:
           <span class="pane__label">Base</span>
           <span class="pane__hint">粘贴 OpenAI / Claude / 其他模型的原始回答</span>
         </div>
-        <textarea id="base-input" class="pane__input" rows="12" spellcheck="false">{html.escape(SAMPLE_BASE)}</textarea>
+        <textarea id="base-input" class="pane__input" rows="14" spellcheck="false">{html.escape(SAMPLE_BASE)}</textarea>
       </div>
 
       <div class="pane">
@@ -167,7 +170,10 @@ def render_demo(p: Product) -> str:
           <button class="tier is-on" type="button" role="radio" aria-checked="true" data-tier="ne">NE</button>
           <button class="tier" type="button" role="radio" aria-checked="false" data-tier="da">DA</button>
         </div>
-        <button id="run-demo" class="btn btn--primary" type="button">生成 Pro 回答</button>
+        <button id="run-demo" class="btn btn--primary" type="button">
+          <img class="btn__mark" src="/assets/favicon.png" alt="" width="16" height="16" />
+          生成 Pro 回答
+        </button>
         <p id="demo-meta" class="demo__meta" aria-live="polite"></p>
       </div>
     </section>
