@@ -3,10 +3,10 @@
     <header class="product-name">
       <img src="/assets/favicon.png" width="34" height="34" alt="" />
       <span>{name}</span>
-      <small>功能预览 · {launch}</small>
+      <small>{launch}</small>
     </header>
-    <h1 id="preview-title">你的偏好，<br />应该属于你<span>自己<svg viewBox="0 0 120 12" aria-hidden="true"><path d="M3 10 Q54 -2 117 6" /></svg></span>。</h1>
-    <p class="preview__lead">用你的话复述，让新语了解你的表达习惯。选择你喜欢的回答方式，无论是“先说结论”还是“拒绝 AI 味道”，在任意大模型对话中应用新语获得稳定个性化回复。</p>
+    <h1 id="preview-title">你的偏好，<br />应该属于你<span>自己<svg viewBox="0 0 120 12" aria-hidden="true"><path d="M3 10 Q54 -2 117 6" /></svg></span></h1>
+    <p class="preview__lead">复述一段话，让新语了解你的表达习惯。选择你喜欢的回答方式，无论是“先说结论”还是“拒绝 AI 味道”，在任意大模型对话中应用 新语 获得稳定个性化回复。</p>
   </div>
 
   <div class="preview__visual">
@@ -46,7 +46,7 @@
           <p>早上突然下起了雨，店主借给小林一把伞。傍晚雨停了，小林绕了两条街，把伞还给了店主。</p>
         </div>
         <label for="retelling">你的复述 <small>可直接改写</small></label>
-        <textarea id="retelling" rows="4" maxlength="240" placeholder="试着讲给朋友听…" spellcheck="false">小林绕了两条街，就为还把伞。早上雨大，店老板借给他的。</textarea>
+        <textarea id="retelling" rows="4" maxlength="240" placeholder="试着讲给朋友听…" spellcheck="false">早上下雨老板借了小林一把伞，后来绕了两条街还回去了</textarea>
       </div>
       <div class="screen" id="preferences" hidden>
         <div class="voice">
@@ -111,8 +111,6 @@
         <path d="M4 2 14 8 4 14Z"/><path d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/>
       </svg>
     </button>
-    <p class="player__hint">在新语里选模型，按你的偏好重述模型的原回答。</p>
-    <small>模拟对话 · 配图由 AI 生成 · 复述仅在本页处理</small>
   </div>
 </section>
 <script src="/product/js/preview.js" defer></script>
